@@ -48,7 +48,7 @@ My work spans UI/UX, e-commerce, branding, and Web3. I like taking an idea from 
   </tr>
 </table>
 
-**More from my repos:** [Catcoin PFP Generator](https://github.com/jshiz/catcoin-pfp-generator) · [Premium Construction UK](https://github.com/jshiz/PremiumConstructionUK) · [Frenchies R Us NY](https://github.com/jshiz/frenchies-r-us-ny)
+**More from my repos:** [Catcoin PFP Generator](https://github.com/jshiz/catcoin-pfp-generator)
 
 ### The build signal
 
