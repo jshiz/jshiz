@@ -9,7 +9,6 @@ GitHub shows `README.md` from this repo on the profile at https://github.com/jsh
 - `assets/ckt-*.webp` are the breaker cards, real screenshots of the live sites taken 2026-12-10.
 - `assets/games.webp` and `assets/games-mobile.webp` are the games panel.
 - `assets/meter.svg` and `assets/meter-mobile.svg` are the totalizer. They are redrawn by the workflow below.
-- `PROFILE.md` has the sidebar text and pin list to copy into GitHub settings.
 
 All text in the pictures is outlined to shapes, so nothing loads fonts, scripts or outside files.
 
