@@ -1,0 +1,35 @@
+name: Read the meter
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meter
+  cancel-in-progress: true
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read contributions and redraw the totalizer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 scripts/refresh_meter.py
+      - name: Commit the new reading
+        run: |
+          if git diff --quiet -- assets/meter.svg assets/meter-mobile.svg data/meter.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/meter.svg assets/meter-mobile.svg data/meter.json
+          git commit -m "Read the meter"
+          git push

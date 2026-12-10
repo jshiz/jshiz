@@ -1,52 +1,35 @@
-# Install your GitHub profile
+# How this profile works
 
-This is a complete profile design, prepared for **https://github.com/jshiz**. It has not been published and your live bio, pins, and avatar have not been changed.
+GitHub shows `README.md` from this repo on the profile at https://github.com/jshiz. The idea is one control panel: the header is the panel door, every live site is a breaker, the games are the low voltage side and the contribution count is a totalizer.
 
-## 1. Add the profile files
+## Files
 
-GitHub displays a public repository's root README on your profile when the repository has the same name as your username.
+- `README.md` is the profile.
+- `assets/panel.svg` and `assets/panel-mobile.svg` are the header. The main switch throws and the pilot lights come on once. People who ask for reduced motion get the finished panel with no movement.
+- `assets/ckt-*.webp` are the breaker cards, real screenshots of the live sites taken 2026-12-10.
+- `assets/games.webp` and `assets/games-mobile.webp` are the games panel.
+- `assets/meter.svg` and `assets/meter-mobile.svg` are the totalizer. They are redrawn by the workflow below.
+- `PROFILE.md` has the sidebar text and pin list to copy into GitHub settings.
 
-Create the public repository **jshiz/jshiz** if it does not already exist: [Create repository](https://github.com/new?name=jshiz&description=The%20creative%20lab%20of%20jShiz%20at%20Waldo7Labs).
+All text in the pictures is outlined to shapes, so nothing loads fonts, scripts or outside files.
 
-For the visual profile alone, upload **README.md** and the complete **assets** folder to the repository root. Do not upload the ZIP itself or put the files inside an extra `jshiz-profile-kit` folder. Commit the files and open your profile.
+## The meter reads itself
 
-The animated GIFs start working immediately. The contribution graphic already contains a real snapshot, dated inside the image.
+`.github/workflows/meter.yml` runs once a day and can be run by hand under Actions, Read the meter, Run workflow. It runs `scripts/refresh_meter.py`, which uses only the Python standard library and the built in Actions token. It asks GitHub for the contribution total of the last 12 months, redraws the two meter pictures with the new number and date, and commits them. If the read fails, nothing is written and the last good picture stays.
 
-## 2. Enable contribution refreshes
+Two things to know:
 
-Also add **scripts/refresh_contributions.py**, **data/contributions.json**, and **.github/workflows/profile.yml** with those exact paths. The easiest way to keep the workflow folder is to upload the extracted kit with Git or create the workflow file using GitHub's file editor.
+- The repo needs Settings, Actions, General, Workflow permissions set to allow the commit. The workflow asks for `contents: write` itself, so the default usually works.
+- GitHub pauses scheduled workflows in repos with no activity for 60 days. The daily meter commit keeps this one awake.
 
-The native GitHub Actions workflow refreshes the contribution images every day and can also run manually under **Actions → Refresh profile activity → Run workflow**. It uses the public contribution page, Python's standard library, and the repository's built-in Actions token for the output commit. No personal token or third-party statistics server is needed.
+Run it locally with `python scripts/refresh_meter.py`, or `python scripts/refresh_meter.py --redraw` to redraw from `data/meter.json` without reading GitHub.
 
-Only the two activity images and their public calendar data are updated. A failed download leaves the last successful images intact. Branch rules or repository Actions policy can prevent the output commit; the existing graphics remain usable. GitHub can pause scheduled workflows in inactive public repositories after 60 days.
+## Rebuilding the artwork
 
-## 3. Update the sidebar
+Only needed to change the design or retake screenshots. `scripts/build_art.py` (needs fontTools and Pillow) writes the header SVGs, `data/glyphs.json` and the card sources. `scripts/render_cards.cjs` (needs playwright-core and Chrome) turns the card sources into PNG, and `python scripts/build_art.py --webp <folder>` saves them as WebP. The fonts and source pictures are not kept in this repo; the top of `build_art.py` lists what it expects.
 
-Open [Public profile settings](https://github.com/settings/profile). Copy the name, bio, website, and optional status from **PROFILE.md**. Use **Customize your pins** on the profile to select your showcase repositories. Upload your new portrait after it is created.
+Fonts used for the outlines, all under the Open Font License: Barlow Condensed, JetBrains Mono, Space Mono and Permanent Marker. The W7 mark is drawn from the Mhosoq letter shapes.
 
-## How the design works
+## Adding a site
 
-- The header includes orbiting light trails and a looping typing effect.
-- The mobile header has its own layout so the desktop banner is not squeezed.
-- Visitors requesting reduced motion get a static header; the SVG contribution scan also honors reduced motion.
-- Project cards and links point to your public work. No stars, live visitor numbers, skill ratings, or synthetic contribution totals are invented.
-- The animation belongs to the profile README. GitHub's surrounding interface, standard contribution chart, and activity feed keep their native layout.
-- `assets/header.svg` and `assets/header-mobile.svg` are editable vector sources. The README uses GIF exports for the hero and self-contained SVGs for the other artwork.
-- The GIF loop is 12 seconds. The terminal changes among three short building phrases. Everything essential is also readable in the README text.
-
-## Rebuild or adjust
-
-Run `python3 scripts/build_art.py` to regenerate the vector artwork and GIF frame sources. `node scripts/render_art.cjs` renders the frames and still images with the `sharp` package, and `python3 scripts/export_gifs.py` uses FFmpeg to create the final GIFs. The initial exports are included, so none of these tools is needed just to upload the profile.
-
-Run `python3 scripts/refresh_contributions.py --username jshiz` to refresh the contribution SVGs locally. The script reads only the publicly visible calendar and validates it before writing output. It is not a real-time widget and cannot reveal private repository details.
-
-## References
-
-- [GitHub profile README requirements](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
-- [GitHub personal profile settings and bio limit](https://docs.github.com/en/account-and-profile/tutorials/personalize-your-profile)
-- [GitHub README images and GIFs](https://docs.github.com/en/account-and-profile/concepts/personal-profile)
-- [GitHub Markdown sanitization](https://github.com/github/markup)
-- [GitHub scheduled workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-- [Waldo7Labs public website and portfolio](https://waldo7labs.com/)
-
-Prepared September 10, 2026. The connected account identity was verified as jshiz, but repository access and profile-settings writes were not available through the connected tools. Installation is the remaining account step.
+Add a row to `SITES` in `scripts/build_art.py`, put a 1280 wide screenshot in the shots folder, rebuild, then add the card and the list line to `README.md`.

@@ -1,38 +1,25 @@
-# Profile settings
+# Profile sidebar
 
-Display name: **jShiz | Waldo7Labs**
+Settings to copy into [Public profile](https://github.com/settings/profile). Nothing here changes by itself.
 
-Username: **jshiz**
+| Field | Value |
+| :-- | :-- |
+| Name | Jesse Chesnut |
+| Username | jshiz (keep it, so no old links break) |
+| Bio | Ex industrial electrician. I build websites, online stores and small tools for local businesses at Waldo7Labs. Iron Station, NC. |
+| Company | @Waldo7Labs |
+| Location | Iron Station, NC |
+| Website | https://waldo7labs.com/ |
+| Social links | https://x.com/jShizOfficial and https://www.youtube.com/@FragPappy |
 
-Bio:
+## Pins
 
-```text
-Building @Waldo7Labs ⚡ Websites, AI agents & automations. UI/UX, development & Web3 experiments. Turning ideas into real things. Keep clicking.
-```
+The four pins today are token list repos that are not this work. Suggested:
 
-Main website: **https://waldo7labs.com/**
+1. Unpin trustwallet/assets, fegexchange/assets, jshiz/assets and jup-ag/token-list.
+2. Pin jshiz/catcoin-pfp-generator, the one public project here.
+3. Later, pin any demo or tool that goes public. Nothing else is public yet, and the profile reads fine with one pin because the panel above carries the work.
 
-Company: **@Waldo7Labs**
+## Avatar
 
-Status: **⚡ Building something worth clicking**
-
-Keep your existing location. Use the main website field for Waldo7Labs, and retain your existing X, Beacons, and Telegram links in the social fields if you still use them.
-
-## Avatar direction
-
-A real portrait would add a personal face to the work. Use a square, close head-and-shoulders photo, a dark background, cyan light on one side, and a small magenta accent on the other. Keep the face centered and clear at small sizes. Leave enough room around the head for GitHub's circular crop. Skip tiny text and a large logo across the face.
-
-The supplied reference is a GitHub screenshot with the current logo avatar. A clear original portrait is needed to make an accurate portrait version. The preview retains the current avatar until that photo is supplied.
-
-## Pin recommendations
-
-Your screenshot currently emphasizes token asset repositories. Lead with your original projects so a visitor sees the work you do today.
-
-1. **jshiz/jshiz** after the profile repository is created.
-2. **jshiz/catcoin-pfp-generator** for a focused creative tool.
-3. **jshiz/PremiumConstructionUK** for a website project.
-4. **jshiz/frenchies-r-us-ny** for another website project.
-5. **jshiz/atlanticflagpole** after checking that the public repository is the version you want to showcase.
-6. A public Waldo7Labs case study or demo repository, if you have one you want to share.
-
-All named existing personal repositories above were present in the public GitHub repository list during review. Organization source repositories were not exposed by the connected GitHub app, so none is represented as an accessible public project here.
+The orange W7 mark on black matches the panel. A real photo also works well next to a real name.
